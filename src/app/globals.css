@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap');
+
+:root {
+  --bg:     #080b14;
+  --bg2:    #0f1623;
+  --bg3:    #141c2e;
+  --border: rgba(255, 255, 255, 0.08);
+  --muted:  rgba(255, 255, 255, 0.45);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: #f1f5f9;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+
+/* Plyr overrides */
+.plyr--video { border-radius: 12px; overflow: hidden; }
+.plyr__control--overlaid { background: rgba(99,102,241,0.9) !important; }
+.plyr--full-ui input[type=range] { color: #6366f1 !important; }
+
+/* Form input helper */
+.field-input {
+  @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-slate-200
+         placeholder:text-white/30 outline-none transition-all;
+}
+.field-input:focus {
+  @apply border-indigo-500;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
